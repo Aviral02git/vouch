@@ -1,0 +1,49 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Expand source.zip into the repository
+        run: |
+          if [ ! -f source.zip ]; then
+            echo "nothing to unpack"
+            exit 0
+          fi
+          git config user.name "Aviral02git"
+          git config user.email "183893278+Aviral02git@users.noreply.github.com"
+          unzip -o source.zip -d .
+          rm source.zip
+          git add -A
+          git commit -m "Add project source"
+          git push
+
+  build:
+    runs-on: ubuntu-latest
+    needs: unpack
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the browser bundle
+        run: node scripts/build.mjs
+      - name: Run the tests
+        run: |
+          if ls tests/*.test.ts >/dev/null 2>&1; then
+            node --experimental-strip-types --test tests/*.test.ts
+          else
+            echo "no tests in this revision"
+          fi
