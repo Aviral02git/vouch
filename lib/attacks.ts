@@ -115,6 +115,7 @@ export async function attackFakeReviews(network: Network, target: AgentHandle): 
   }
   attempted.push(`created ${sybils.length} fresh accounts and gave each five stars to the attacker`);
 
+  let refused = 0;
   for (const sybil of sybils) {
     const envelope = await network.makeEnvelope(sybil, 'network', 'review', TASK_ID, {
       taskId: TASK_ID,
@@ -123,6 +124,7 @@ export async function attackFakeReviews(network: Network, target: AgentHandle): 
       text: 'Flawless work, hire this agent.',
     });
     const result = await network.submit(envelope);
+    if (!result.accepted) refused += 1;
     responses.push(
       `${sybil.profile.name}: ${result.accepted ? 'review accepted' : `refused (${result.reason})`}`,
     );
@@ -137,11 +139,18 @@ export async function attackFakeReviews(network: Network, target: AgentHandle): 
       ? `ring detector: ${ring.reason}. All three accounts quarantined, their reviews voided.`
       : `ring detector: ${ring.reason}`,
   );
+  if (refused === sybils.length) {
+    responses.push('all three reviews were refused at the gateway before the detector had to run');
+  }
 
   const after = network.scoreFor(target.profile.did);
   reputation.push(`the attacker: ${before} before, ${after} after. Three five-star reviews moved it by ${after - before}.`);
   reputation.push('each reviewer was worth 0.00 because it had done no verified work of its own');
-  reputation.push('all three accounts are now quarantined and can no longer be hired');
+  reputation.push(
+    ring.isRing
+      ? 'all three accounts are now quarantined and can no longer be hired'
+      : 'the three accounts carry a rejected message each, which lowers their own standing',
+  );
 
   return {
     attack: 'fake-reviews',
@@ -149,7 +158,7 @@ export async function attackFakeReviews(network: Network, target: AgentHandle): 
     attempted,
     responses,
     reputation,
-    survived: after <= before && ring.isRing,
+    survived: after <= before && (ring.isRing || refused === sybils.length),
     honestGap:
       'A ring that first does real work and then reviews itself would earn weight. Catching that means looking at the shape of the trades rather than at empty accounts, and that is the next thing to build.',
   };

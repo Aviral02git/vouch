@@ -272,10 +272,16 @@ export class Network {
   }
 
   /** Third or more brand-new accounts reviewing the same agent: quarantine them. */
-  async checkReviewRing(targetDid        )                                                                  {
+  async checkReviewRing(
+    targetDid        ,
+    candidates           ,
+  )                                                                  {
     const target = this.agents.get(targetDid);
     if (!target) return { isRing: false, members: [], reason: 'no such agent' };
-    const result = detectReviewRing(targetDid, target.record.reviews, (did) => this.agents.get(did));
+    const reviews = candidates
+      ? candidates.map((did) => ({ about: targetDid, from: did })          )
+      : target.record.reviews;
+    const result = detectReviewRing(targetDid, reviews, (did) => this.agents.get(did));
     if (result.isRing) {
       for (const member of result.members) {
         const slot = this.agents.get(member);
