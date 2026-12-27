@@ -299,7 +299,20 @@ async function runTeamwork()                {
       await pause(600);
       const winner = ranking[0];
       if (!winner) {
-        net.log('bad', 'network', `no agent can do ${step.capability}`);
+        const capable = state.net
+          .snapshot()
+          .agents.filter((agent) => agent.profile.capabilities.includes(step.capability));
+        const stopped = capable
+          .filter((agent) => agent.profile.status !== 'active')
+          .map((agent) => agent.profile.name);
+        net.log(
+          'bad',
+          'network',
+          stopped.length
+            ? `no agent can do ${step.capability}: ${stopped.join(', ')} was stopped by its owner, and nobody else has that capability`
+            : `no agent can do ${step.capability}`,
+        );
+        task.status = 'open';
         render();
         break;
       }
