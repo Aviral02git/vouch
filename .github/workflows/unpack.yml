@@ -14,16 +14,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Expand source.zip into the repository
+      - name: Expand any archive at the root
         run: |
-          if [ ! -f source.zip ]; then
-            echo "nothing to unpack"
-            exit 0
-          fi
           git config user.name "Aviral02git"
           git config user.email "183893278+Aviral02git@users.noreply.github.com"
-          unzip -o source.zip -d .
-          rm source.zip
+          found=0
+          for archive in *.zip; do
+            [ -e "$archive" ] || continue
+            echo "expanding $archive"
+            unzip -o "$archive" -d .
+            rm "$archive"
+            found=1
+          done
+          if [ "$found" = "0" ]; then
+            echo "no archive to expand"
+            exit 0
+          fi
           git add -A
           git commit -m "Add project source"
           git push
