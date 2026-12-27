@@ -115,8 +115,14 @@ summary { cursor: pointer; font-size: 13px; }
 }
 
 .log { max-height: 240px; overflow: auto; }
-.log .line { display: flex; gap: 9px; padding: 3px 0; border-bottom: 1px solid #16202b; font-size: 12.5px; }
-.log .who { color: var(--muted); min-width: 116px; }
+.log { max-height: 300px; overflow-y: auto; }
+.log .line {
+  display: grid; grid-template-columns: 34px 130px minmax(0, 1fr) 70px;
+  gap: 10px; padding: 4px 0; border-bottom: 1px solid #16202b; font-size: 12.5px;
+  align-items: baseline;
+}
+.log .who { color: var(--muted); }
+.log .hash { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; }
 
 input[type='password'] {
   font: inherit; font-size: 13px; padding: 7px 10px; border-radius: 8px;

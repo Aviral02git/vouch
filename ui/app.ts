@@ -222,7 +222,7 @@ function renderAudit(): void {
         .reverse()
         .map(
           (entry) =>
-            `<div class="line"><span class="mono muted" style="min-width:26px">${entry.seq}</span><span class="who">${esc(entry.actor)}</span><span>${esc(entry.summary)}</span><span class="mono muted" style="margin-left:auto">${entry.hash.slice(0, 8)}</span></div>`,
+            `<div class="line"><span class="hash">${entry.seq}</span><span class="who">${esc(entry.actor)}</span><span>${esc(entry.summary)}</span><span class="hash">${entry.hash.slice(0, 8)}</span></div>`,
         )
         .join('')}
     </div>
