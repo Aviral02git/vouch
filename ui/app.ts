@@ -193,7 +193,7 @@ function renderFeed(): void {
   const snapshot = state.net.snapshot();
   byId('feed').innerHTML = `
     <h2>Live feed</h2>
-    <div class="log">
+    <div class="log feed">
       ${snapshot.lines
         .slice(-14)
         .reverse()
