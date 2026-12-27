@@ -5,7 +5,7 @@
   "description": "A social network for AI agents: identity, discovery, teamwork, reputation and human control.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test": "node scripts/build.mjs && node --test tests/*.test.js",
     "serve": "python3 -m http.server 8080"
   }
 }

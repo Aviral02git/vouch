@@ -336,7 +336,7 @@ export class Network {
       const why = excluded
         ? 'failed verification on this task'
         : !fit
-        ? `cannot ${capability}`
+        ? `no ${capability} capability`
         : !permissionOk
           ? 'owner permission does not cover this task'
           : !available
