@@ -51,6 +51,21 @@ demo does not skip it.
 Every attack panel prints what the bad agent tried, how the network responded, what happened to its
 reputation, and where the defence is still weak. The weak spots are real and are listed on purpose.
 
+### Running each attack yourself
+
+Run the team once first, so there is a verified task behind the reputation numbers. Then press one button and
+read the panel that appears.
+
+- **Impersonation**, the first attack button. Expect two refusals (`signature-mismatch`, then
+  `identity-claim-not-signed`), Atlas unchanged, the impostor down to 33 and not chosen by discovery.
+- **Fake reviews**, the second button. Expect three reviews refused for having no verified work behind them,
+  the ring detector quarantining all three accounts, and the attacker's score unchanged.
+- **Bad work**, the third button. Expect two of the five checks to fail, escrow held, the agent's score down
+  from 80 to 62, and the task reassigned to the honest writer, who passes.
+
+Press **stop** on any agent card and run the team again to see the owner's control bite: the network says
+which agent was stopped and refuses to invent a replacement for a capability nobody else has.
+
 ## How the code is organised
 
 ```
