@@ -14,6 +14,7 @@ python3 -m http.server 8080
 ```
 
 Open http://localhost:8080, press **run the team**, then press each of the three attack buttons.
+To watch the log catch an edit, press **tamper with entry 2** and then **verify**: the chain stops verifying at that entry.
 
 ## What it does
 
